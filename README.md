@@ -6,8 +6,25 @@ Six reproducible cell-therapy analysis cases in two parts: assay mathematics (bi
 
 **Data:** All data are synthetic and seeded. No patient, employer, proprietary assay or product data are included. These are educational reference solutions, not product specifications.
 
-![Binding preview](reports/reference/assay_math/binding.png)
-![Replication preview](reports/reference/inference_pitfalls/donor_pairs.png)
+![Synthetic example. Left: target frequency rises from 20% to 35%. Right: the estimated target count falls from 200,000 to 140,000.](reports/reference/inference_pitfalls/counts_vs_percentages.png)
+
+**A rising percentage can hide a falling count.** In this synthetic case the target frequency goes up while the estimated number of target cells goes down.
+
+## Find a question
+
+| Question | Result | Case set |
+|---|---|---|
+| How much ligand is bound when ligand is limiting? | [Receptor binding](#receptor-binding) | Assay mathematics |
+| How uncertain is a bead-based concentration? | [Counting beads](#counting-beads) | Assay mathematics |
+| How many cells does rare-cell detection need? | [Rare-cell detection](#rare-cell-detection) | Assay mathematics |
+| Did the population grow, or only its share? | [Absolute counts](#absolute-counts) | Inference pitfalls |
+| Are technical replicates independent evidence? | [Technical replication](#technical-replication) | Inference pitfalls |
+| Can a model score well by recognizing donors? | [Donor leakage](#donor-leakage) | Inference pitfalls |
+
+| Case set | Findings | Notebook | Checks |
+|---|---|---|---|
+| Assay mathematics | [findings](reports/reference/assay_math/FINDINGS.md) | [source](notebooks/assay_math.ipynb), [executed](notebooks/assay_math.executed.ipynb) | [tests](tests/test_assay_math.py) |
+| Inference pitfalls | [findings](reports/reference/inference_pitfalls/FINDINGS.md) | [source](notebooks/inference_pitfalls.ipynb), [executed](notebooks/inference_pitfalls.executed.ipynb) | [tests](tests/test_inference_pitfalls.py) |
 
 ## Analysis
 
@@ -21,9 +38,33 @@ Six reproducible cell-therapy analysis cases in two parts: assay mathematics (bi
 
 ## Results
 
-**Assay mathematics.** At receptor = 100 nM, total ligand = 10 nM and Kd = 1 nM, bound complex is 9.89024 nM and occupancy is 9.89024%, not the 90.909% obtained by substituting total ligand for free ligand. The bead example yields 15 cells/µL with conditional 95% interval [12.2763, 18.1931]. With prevalence 0.0001 and sensitivity 0.95, the no-background 95% detection calculation requires 31,533 cells. At 30,000 cells and a per-cell blank false-positive rate of 0.0001, an any-positive rule has a 95.022% blank false-alarm probability. Requiring at least seven positive events reduces the blank rate to 3.3501%, with power 36.9569% under the specified alternative.
+### Receptor binding
 
-**Inference pitfalls.** Target frequency increases from 20% to 35%, while the estimated target count falls from 200,000 to 140,000. Treating 96 technical pairs as independent produces p = 0.00104; the donor-level exact sign-flip p is 0.52344. In the fixed null simulation, random-row balanced accuracy is 1.000 versus 0.43125 with donor holdouts.
+![Binding preview](reports/reference/assay_math/binding.png)
+
+At receptor = 100 nM, total ligand = 10 nM and Kd = 1 nM, bound complex is 9.89024 nM and occupancy is 9.89024%, not the 90.909% obtained by substituting total ligand for free ligand.
+
+### Counting beads
+
+The bead example yields 15 cells/µL with conditional 95% interval [12.2763, 18.1931].
+
+### Rare-cell detection
+
+With prevalence 0.0001 and sensitivity 0.95, the no-background 95% detection calculation requires 31,533 cells. At 30,000 cells and a per-cell blank false-positive rate of 0.0001, an any-positive rule has a 95.022% blank false-alarm probability. Requiring at least seven positive events reduces the blank rate to 3.3501%, with power 36.9569% under the specified alternative.
+
+### Absolute counts
+
+Target frequency increases from 20% to 35%, while the estimated target count falls from 200,000 to 140,000.
+
+### Technical replication
+
+![Replication preview](reports/reference/inference_pitfalls/donor_pairs.png)
+
+Treating 96 technical pairs as independent produces p = 0.00104; the donor-level exact sign-flip p is 0.52344.
+
+### Donor leakage
+
+In the fixed null simulation, random-row balanced accuracy is 1.000 versus 0.43125 with donor holdouts.
 
 ## What the tests protect
 
@@ -71,6 +112,6 @@ The container runs as an unprivileged user. GitHub Actions uses the same Python 
 - [Machine-readable reference results](reports/reference/assay_math/summary.json), [more results](reports/reference/inference_pitfalls/summary.json) and the [validation receipt](reports/reference/validation.json)
 - [Analysis plan](docs/ANALYSIS_PLAN.json), a local design record rather than an externally registered protocol
 
-## Authorship and use
+## License and data
 
-Prepared for Kalif Shear's scientific Python portfolio. The code, tests and retained execution results are inspectable. These are new portfolio projects; synthetic and public-data provenance is disclosed above. Code is MIT licensed; any external source data remain subject to their own terms and attribution requirements.
+Code is MIT licensed. All data are synthetic and seeded, as described above. Any external source data remain subject to their own terms and attribution requirements.
