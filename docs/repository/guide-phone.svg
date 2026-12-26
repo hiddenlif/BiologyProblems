@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="356" viewBox="0 0 640 356" role="img" aria-label="Six cases with synthetic data. Three cover assay mathematics. Three cover inference pitfalls.">
+<title>Six cases with synthetic data. Three cover assay mathematics. Three cover inference pitfalls.</title>
+<rect x="0" y="0" width="640" height="356" rx="0" fill="#F8F7F2"/>
+<text x="28" y="49" text-anchor="start" font-family="Consolas, 'Liberation Mono', monospace" letter-spacing="0.5" font-size="27" fill="#5B642A">SIX CASES  /  SYNTHETIC DATA</text>
+<path d="M28 71L612 71" stroke="#C8CFD1" stroke-width="1" fill="none"/>
+<text x="26" y="133" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" letter-spacing="0" font-size="49" fill="#142538">Three cases</text>
+<text x="28" y="178" text-anchor="start" font-family="Arial, Helvetica, sans-serif" letter-spacing="0" font-size="30" fill="#45586B">Assay mathematics</text>
+<path d="M28 205L612 205" stroke="#C8CFD1" stroke-width="1" fill="none"/>
+<text x="26" y="267" text-anchor="start" font-family="Georgia, 'Times New Roman', serif" letter-spacing="0" font-size="49" fill="#142538">Three cases</text>
+<text x="28" y="312" text-anchor="start" font-family="Arial, Helvetica, sans-serif" letter-spacing="0" font-size="30" fill="#45586B">Inference pitfalls</text>
+</svg>

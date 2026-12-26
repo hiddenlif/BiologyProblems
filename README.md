@@ -1,8 +1,22 @@
-# Scientific Analysis Cases: Cell-Therapy Mathematics and Inference
+<h1>
+<picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="docs/repository/cover-phone-dark.svg">
+  <source media="(max-width: 560px)" srcset="docs/repository/cover-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/repository/cover-dark.svg">
+  <img src="docs/repository/cover.svg" width="100%" alt="Scientific Analysis Cases: Cell-Therapy Mathematics and Inference. Schematic illustration. Six numbered folio cards in two groups of three, each with a small sketch of its case.">
+</picture>
+</h1>
 
-Six reproducible cell-therapy analysis cases in two parts: assay mathematics (binding, counting beads, rare-cell detection) and inference pitfalls (absolute counts, technical replication, donor leakage).
+<p align="center"><a href="#find-a-question"><b>Cases</b></a> · <a href="#results"><b>Results</b></a> · <a href="#run-it"><b>Run</b></a> · <a href="#interpretation-limits"><b>Limits</b></a></p>
 
-**Questions:** Which physical constraints and statistical assumptions must a computational answer satisfy before it is biologically meaningful? And when can a numerically correct analysis still support the wrong biological conclusion?
+**How can a rising percentage hide a falling count?** Six worked examples explore the difference between a correct calculation and a defensible conclusion.
+
+<picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="docs/repository/guide-phone-dark.svg">
+  <source media="(max-width: 560px)" srcset="docs/repository/guide-phone.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/repository/guide-dark.svg">
+  <img src="docs/repository/guide.svg" width="100%" alt="Six cases with synthetic data. Three cover assay mathematics. Three cover inference pitfalls.">
+</picture>
 
 **Data:** All data are synthetic and seeded. No patient, employer, proprietary assay or product data are included. These are educational reference solutions, not product specifications.
 
